@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: B-Motion AI Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Energetic & Playful (#D1495B, #EDAE49, #00798C, #30638E, #003D5B) -->
+    <!-- Application Structure Plan: The infographic tells a linear story designed for scrolling. It starts with establishing B-Motion's credibility through large key metrics, then explains their core "field-first" philosophy. It then details the three main AI products, shows how they fit into the larger business context with a chart, illustrates their synergy with a flowchart, and concludes with a summary of their unique value. This structure builds a compelling argument from foundation to application. -->
+    <!-- Visualization & Content Choices: 
+        - Key Metrics (Revenue, etc.): Goal: Inform -> Viz/Method: Large number display (HTML/CSS) -> Justification: High-impact method to quickly convey the company's stability and scale.
+        - Core Philosophy: Goal: Organize/Explain -> Viz/Method: Flow diagram (HTML/CSS) -> Justification: Clearly visualizes the unique "Field Experience -> AI Solution" process that differentiates them. NO Mermaid/SVG used.
+        - AI Service Pillars: Goal: Compare -> Viz/Method: 3-column card layout (HTML/CSS) -> Justification: Allows for easy side-by-side comparison of the primary offerings.
+        - Business Composition: Goal: Inform/Compare -> Viz/Method: Donut Chart (Chart.js/Canvas) -> Justification: Shows that AI is a strategic part of a larger, established business, reinforcing the "field experience" value proposition.
+        - Solution Synergy: Goal: Organize/Relationships -> Viz/Method: Flowchart (HTML/CSS) -> Justification: Demonstrates how the different services work together in a practical scenario, showcasing a holistic solution. NO Mermaid/SVG used.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: #f8f9fa;
+            color: #003D5B;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="max-w-4xl mx-auto p-5 md:p-10">
+        
+        <header class="text-center mb-16">
+            <h1 class="text-5xl md:text-6xl font-black tracking-tight leading-tight">現場が育てるAI</h1>
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-600 mt-2">B-MOTION AI SOLUTIONS</h2>
+            <p class="max-w-2xl mx-auto mt-6 text-lg text-gray-700">30年以上にわたるセールスプロモーションの最前線で培った知見。ビーモーションのAIは、テクノロジーのためではなく、現場のリアルな課題を解決するために生まれます。</p>
+        </header>
+
+        <section class="mb-20">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="bg-white p-8 rounded-2xl shadow-lg border-t-8 border-[#D1495B]">
+                    <div class="text-6xl font-black text-[#D1495B]">30+</div>
+                    <div class="mt-2 text-xl font-bold">Years of Experience</div>
+                    <p class="text-gray-600 mt-1">セールスプロモーション業界での豊富な経験</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg border-t-8 border-[#EDAE49]">
+                    <div class="text-6xl font-black text-[#EDAE49]">115<span class="text-4xl">億円</span></div>
+                    <div class="mt-2 text-xl font-bold">Annual Revenue</div>
+                    <p class="text-gray-600 mt-1">安定した事業基盤 (2023年3月期)</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg border-t-8 border-[#00798C]">
+                    <div class="text-6xl font-black text-[#00798C]">320<span class="text-4xl">名</span></div>
+                    <div class="mt-2 text-xl font-bold">Employees</div>
+                    <p class="text-gray-600 mt-1">現場を知るプロフェッショナル人材</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <div class="text-center mb-12">
+                <h3 class="text-4xl font-black">最大の強み:「現場起点」のサイクル</h3>
+                <p class="max-w-3xl mx-auto mt-4 text-lg text-gray-700">私たちのAI開発は、常に現場から始まります。課題を発見し、解決策を実装し、フィードバックを得て改善する。このサイクルこそが、真に役立つソリューションを生み出す源泉です。</p>
+            </div>
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-8 md:space-y-0 md:space-x-8">
+                <div class="bg-white p-6 rounded-2xl shadow-lg text-center w-64">
+                    <div class="text-5xl mb-2">🔎</div>
+                    <h4 class="text-xl font-bold">現場の課題発見</h4>
+                    <p class="text-gray-600 mt-1">セールスプロモーションの最前線でニーズを把握</p>
+                </div>
+                <div class="text-5xl font-black text-[#30638E] transform rotate-90 md:rotate-0">→</div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg text-center w-64">
+                    <div class="text-5xl mb-2">💡</div>
+                    <h4 class="text-xl font-bold">AIソリューション開発</h4>
+                    <p class="text-gray-600 mt-1">現場ノウハウをAIの機能・シナリオに反映</p>
+                </div>
+                <div class="text-5xl font-black text-[#30638E] transform rotate-90 md:rotate-0">→</div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg text-center w-64">
+                    <div class="text-5xl mb-2">📈</div>
+                    <h4 class="text-xl font-bold">現場での価値提供</h4>
+                    <p class="text-gray-600 mt-1">導入後の運用支援と効果測定で改善サイクルを回す</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <div class="text-center mb-12">
+                <h3 class="text-4xl font-black">3つの柱となるAIソリューション</h3>
+                <p class="max-w-3xl mx-auto mt-4 text-lg text-gray-700">現場の異なる課題に対応するため、私たちは3つの特化したAIサービスを提供しています。これらは単独でも、組み合わせても価値を発揮します。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-6xl mb-4">🏢</div>
+                    <h4 class="text-2xl font-bold">AI Cast</h4>
+                    <p class="text-lg font-bold text-[#D1495B] my-2">業務効率化</p>
+                    <p class="text-gray-600">企業の受付や施設案内を担うAIレセプショニスト。省人化と先進的なおもてなしを両立します。</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-6xl mb-4">🛍️</div>
+                    <h4 class="text-2xl font-bold">AI Staff</h4>
+                    <p class="text-lg font-bold text-[#EDAE49] my-2">売上向上</p>
+                    <p class="text-gray-600">店舗での販売促進と顧客分析を行うAI。データに基づいたマーケティング施策を支援します。</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-6xl mb-4">🎓</div>
+                    <h4 class="text-2xl font-bold">教育・研修AI</h4>
+                    <p class="text-lg font-bold text-[#00798C] my-2">人材育成</p>
+                    <p class="text-gray-600">AIとのロールプレイングで接客スキルを向上。客観的評価で効率的な人材育成を実現します。</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="mb-20">
+             <div class="text-center mb-12">
+                <h3 class="text-4xl font-black">事業の中核としてのAI</h3>
+                <p class="max-w-3xl mx-auto mt-4 text-lg text-gray-700">私たちのAI事業は、長年の実績があるセールスプロモーション事業という土台の上に成り立っています。このチャートは、AIが単なる追加機能ではなく、事業全体を強化する戦略的な要素であることを示しています。</p>
+            </div>
+            <div class="bg-white p-6 md:p-10 rounded-2xl shadow-lg">
+                <div class="chart-container">
+                    <canvas id="businessChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <div class="text-center mb-12">
+                <h3 class="text-4xl font-black">ソリューションの相乗効果</h3>
+                <p class="max-w-3xl mx-auto mt-4 text-lg text-gray-700">各AIサービスが連携することで、店舗運営全体を最適化する強力なエコシステムが生まれます。例えば、ある小売店では…</p>
+            </div>
+            <div class="relative">
+                <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                    <div class="bg-[#00798C] text-white p-6 rounded-xl shadow-md z-10 w-full md:w-1/4 text-center">
+                        <h5 class="font-bold text-lg">1. 人材育成</h5>
+                        <p class="text-sm">「教育AI」でスタッフの接客スキルを標準化</p>
+                    </div>
+                    <div class="bg-[#EDAE49] text-white p-6 rounded-xl shadow-md z-10 w-full md:w-1/4 text-center">
+                         <h5 class="font-bold text-lg">2. 販促 & 分析</h5>
+                         <p class="text-sm">「AI Staff」で顧客データを分析し、接客を最適化</p>
+                    </div>
+                    <div class="bg-[#D1495B] text-white p-6 rounded-xl shadow-md z-10 w-full md:w-1/4 text-center">
+                        <h5 class="font-bold text-lg">3. 業務効率化</h5>
+                        <p class="text-sm">「AI Cast」が基本的な案内を行い、スタッフは高度な接客に集中</p>
+                    </div>
+                </div>
+                <div class="absolute top-1/2 left-0 w-full h-1 bg-[#30638E] opacity-30 hidden md:block" style="transform: translateY(-50%); z-index: 0;"></div>
+            </div>
+             <div class="text-center mt-8">
+                 <div class="text-5xl font-black text-[#30638E]">↓</div>
+                 <div class="bg-white p-6 rounded-2xl shadow-lg mt-4 inline-block">
+                     <h4 class="text-xl font-bold">顧客満足度 & 売上の向上</h4>
+                 </div>
+             </div>
+        </section>
+        
+        <footer class="text-center border-t-2 pt-10 mt-10">
+            <h3 class="text-3xl font-black">結論: ビーモーションは…</h3>
+            <p class="max-w-3xl mx-auto mt-4 text-lg text-gray-700">単なるAI開発企業ではありません。<br> **「セールスプロモーションのプロ集団が、現場の課題を解決するために創り上げたAIソリューション」**を提供する、他に類を見ないパートナーです。</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const businessChartCtx = document.getElementById('businessChart').getContext('2d');
+        const businessChart = new Chart(businessChartCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['セールスプロモーション', '人材派遣', '店舗運営支援', '教育・研修', 'AI事業'],
+                datasets: [{
+                    data: [40, 25, 20, 10, 5],
+                    backgroundColor: [
+                        '#003D5B', 
+                        '#30638E',
+                        '#00798C',
+                        '#EDAE49',
+                        '#D1495B'
+                    ],
+                    borderColor: '#f8f9fa',
+                    borderWidth: 6,
+                    hoverOffset: 15
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            padding: 20,
+                            font: {
+                                size: 14,
+                                family: "'Inter', 'Noto Sans JP', sans-serif",
+                                weight: 'bold'
+                            },
+                            color: '#003D5B'
+                        }
+                    },
+                    tooltip: {
+                        enabled: true,
+                        callbacks: {
+                             title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                  return label.join(' ');
+                                } else {
+                                  return label;
+                                }
+                            },
+                            label: function(context) {
+                                let label = ' 事業構成比: ';
+                                if (context.parsed !== null) {
+                                    label += context.parsed + '%';
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                cutout: '65%'
+            }
+        });
+    </script>
+</body>
+</html>
